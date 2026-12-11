@@ -1,4 +1,4 @@
-# SortScope
+# AlgoScope
 
 Comparaison experimentale des algorithmes de tri (selection, insertion, bulles,
 fusion, Shell, rapide) avec une interface graphique GTK3 en une seule fenetre.
@@ -26,7 +26,7 @@ TP1 - Structures de Donnees Avancee - FST Mohammadia.
 
 ## Compilation (Windows, MSYS2 MinGW64)
 ```
-gcc *.c -o sortscope.exe `pkg-config --cflags --libs gtk+-3.0` -lm
-./sortscope.exe
+gcc *.c -o algoscope.exe `pkg-config --cflags --libs gtk+-3.0` -lm
+./algoscope.exe
 ```
 Lancer le programme depuis le dossier du projet (pour trouver `theme.css`).
