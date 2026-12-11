@@ -1,92 +1,352 @@
-/* Theme de SortScope : fond sable, en-tete vert-bleu, boutons orange */
+/* Theme de AlgoScope : fond turquoise tres clair, en-tete vert-bleu, accent turquoise.
+   Le mode sombre s'active avec la classe "sombre" sur la fenetre (bouton de l'en-tete).
+   Les tailles de police sont grandes expres : l'interface doit bien remplir l'ecran. */
 
 window {
-    background-color: #f3ede2;
+    background-color: #e9f5f2;
+    font-size: 16px;
 }
 
+label {
+    color: #23302d;
+}
+
+/* ===== en-tete ===== */
 .entete {
-    background-image: linear-gradient(to right, #0e4749, #1d7874);
-    padding: 16px 24px;
+    background-image: linear-gradient(to right, #3a6b62, #4f8479);
+    padding: 16px 28px;
 }
 .titre-app {
-    color: #fdf6e3;
-    font-size: 26px;
+    color: #ffffff;
+    font-size: 30px;
     font-weight: 800;
 }
 .sous-titre {
-    color: #c4e6e2;
-    font-size: 12px;
+    color: #dcefea;
+    font-size: 15px;
 }
 
-/* les 3 panneaux */
+button.entete-btn {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 15px;
+    box-shadow: none;
+    text-shadow: none;
+}
+button.entete-btn label { color: #ffffff; }
+button.entete-btn:hover { background-color: rgba(255, 255, 255, 0.28); }
+button.entete-btn:checked { background-color: rgba(0, 0, 0, 0.30); }
+
+/* boutons FR / EN / arabe cote a cote */
+button.langue-btn {
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: none;
+    text-shadow: none;
+}
+button.langue-btn label { color: #ffffff; }
+button.langue-btn:hover { background-color: rgba(255, 255, 255, 0.26); }
+button.langue-btn:first-child { border-radius: 10px 0 0 10px; }
+button.langue-btn:last-child  { border-radius: 0 10px 10px 0; }
+button.langue-btn:checked {
+    background-color: #bfe8de;
+    color: #143a33;
+    border-color: #bfe8de;
+}
+button.langue-btn:checked label { color: #143a33; }
+
+/* ===== menu des trois traits ===== */
+popover {
+    background-color: #fafdfc;
+    border: 1px solid #c9ddd8;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(35, 48, 45, 0.25);
+}
+button.item-menu {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-left: 5px solid transparent;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: none;
+    text-shadow: none;
+}
+button.item-menu label { color: #23302d; }
+button.item-menu:hover { background-color: #e1efeb; }
+button.item-menu.actif { background-color: #d5eee8; border-left-color: #23897a; }
+button.item-menu.actif label { color: #23302d; font-weight: 800; }
+
+/* ===== cartes et titres ===== */
 .carte {
-    background-color: #fffdf8;
-    border: 1px solid #e0d6c3;
-    border-radius: 16px;
-    padding: 16px;
+    background-color: #fafdfc;
+    border: 1px solid #d3e5e0;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(35, 48, 45, 0.06);
 }
 .titre-section {
-    color: #0e4749;
-    font-size: 13px;
-    font-weight: 700;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #e36414;
+    color: #23302d;
+    font-size: 16px;
+    font-weight: 800;
+    padding-bottom: 5px;
+    border-bottom: 3px solid #23897a;
+}
+.nom-table {
+    color: #23897a;
+    font-size: 16px;
+    font-weight: 800;
 }
 
-/* boutons */
+/* message d'etat, toujours visible en haut de la page */
+.banniere {
+    background-color: #d5eee8;
+    color: #23302d;
+    border: 1px solid #bddbd3;
+    border-left: 6px solid #23897a;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== boutons ===== */
 button.principal {
     background-image: none;
-    background-color: #e36414;
+    background-color: #23897a;
     color: #ffffff;
+    font-size: 16px;
     font-weight: 700;
     border: none;
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 12px;
+    padding: 12px 22px;
+    box-shadow: none;
+    text-shadow: none;
 }
-button.principal:hover    { background-color: #c9530c; }
-button.principal:disabled { background-color: #d9b49a; }
+button.principal label { color: #ffffff; }
+button.principal:hover    { background-color: #1a6e62; }
+button.principal:disabled { background-color: #b3d6ce; }
 
 button.secondaire {
     background-image: none;
-    background-color: #0e4749;
+    background-color: #3a6b62;
     color: #ffffff;
+    font-size: 15px;
     font-weight: 700;
     border: none;
-    border-radius: 10px;
-    padding: 10px;
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: none;
+    text-shadow: none;
 }
-button.secondaire:hover { background-color: #1d7874; }
+button.secondaire label { color: #ffffff; }
+button.secondaire:hover    { background-color: #4b7f75; }
+button.secondaire:disabled { background-color: #b3c5c1; }
 
 button.discret {
     background-image: none;
-    background-color: #efe6d3;
-    color: #3b3223;
-    border: 1px solid #d9cdb3;
-    border-radius: 8px;
-    padding: 6px 12px;
+    background-color: #e0eeea;
+    color: #2c3b37;
+    font-size: 15px;
+    border: 1px solid #c9ddd8;
+    border-radius: 10px;
+    padding: 8px 14px;
+    box-shadow: none;
+    text-shadow: none;
 }
-button.discret:hover { background-color: #e6d9bd; }
+button.discret label { color: #2c3b37; }
+button.discret:hover { background-color: #d3e5e0; }
+
+/* menu des etapes (a gauche) : grand et lisible */
+button.etape {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-left: 5px solid transparent;
+    border-radius: 12px;
+    padding: 16px 16px;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: none;
+    text-shadow: none;
+}
+button.etape label { color: #2c3b37; }
+button.etape:hover { background-color: #e1efeb; }
+button.etape.actif {
+    background-color: #d5eee8;
+    border-left-color: #23897a;
+}
+button.etape.actif label { color: #23302d; font-weight: 800; }
 
 entry {
-    border-radius: 8px;
-    padding: 6px;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 16px;
+    min-height: 24px;
 }
+spinbutton { font-size: 16px; }
+combobox button { padding: 6px 12px; font-size: 16px; }
+checkbutton { padding: 3px 0; }
+checkbutton label { font-size: 16px; }
 
 progressbar trough {
-    min-height: 10px;
-    background-color: #eadfc9;
-    border-radius: 6px;
+    min-height: 12px;
+    background-color: #d8e8e3;
+    border-radius: 7px;
     border: none;
 }
 progressbar progress {
-    min-height: 10px;
-    background-color: #e36414;
-    border-radius: 6px;
+    min-height: 12px;
+    background-color: #23897a;
+    border-radius: 7px;
     border: none;
 }
 
-.statut { color: #6b5b3e; font-size: 12px; }
-.aide   { color: #3b3223; padding: 12px; }
+.statut { color: #546560; font-size: 15px; }
+.aide   { color: #23302d; font-size: 15px; padding: 12px; }
 
-notebook tab         { padding: 6px 16px; }
-notebook tab:checked { border-bottom: 3px solid #e36414; }
+treeview { font-size: 15px; }
+notebook tab         { padding: 8px 20px; font-size: 15px; }
+notebook tab:checked { border-bottom: 3px solid #23897a; }
+viewport { background-color: transparent; }
+
+/* ===== accueil ===== */
+.hero-titre {
+    color: #23302d;
+    font-size: 44px;
+    font-weight: 800;
+}
+.hero-sous {
+    color: #546560;
+    font-size: 18px;
+}
+
+button.carte-accueil {
+    background-image: none;
+    background-color: #fafdfc;
+    border: 1px solid #d3e5e0;
+    border-bottom: 5px solid #23897a;
+    border-radius: 20px;
+    padding: 28px 20px;
+    box-shadow: 0 8px 20px rgba(35, 48, 45, 0.12);
+}
+button.carte-accueil:hover {
+    background-color: #eef8f5;
+    border-color: #23897a;
+    border-bottom-color: #23897a;
+}
+.carte-nom  { color: #23302d; font-size: 22px; font-weight: 800; }
+.carte-desc { color: #546560; font-size: 15px; }
+.badge {
+    background-color: #c9ebe2;
+    color: #164a40;
+    border-radius: 12px;
+    padding: 3px 14px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* ===================================================================
+   MODE SOMBRE
+   =================================================================== */
+window.sombre { background-color: #3a4a46; }
+.sombre label { color: #eef7f4; }
+
+.sombre .carte {
+    background-color: #455550;
+    border-color: #5c6f69;
+    box-shadow: none;
+}
+.sombre .titre-section { color: #a6e2d4; border-bottom-color: #8fd6c6; }
+.sombre .nom-table     { color: #a6e2d4; }
+.sombre .titre-app     { color: #ffffff; }
+.sombre .sous-titre    { color: #dcefea; }
+.sombre .statut        { color: #c9dbd6; }
+.sombre .aide          { color: #eef7f4; }
+.sombre .banniere {
+    background-color: #4c5e58;
+    color: #eef7f4;
+    border-color: #66807a;
+    border-left-color: #8fd6c6;
+}
+
+.sombre popover { background-color: #455550; border-color: #66807a; }
+.sombre button.item-menu label { color: #eef7f4; }
+.sombre button.item-menu:hover { background-color: #4c5e58; }
+.sombre button.item-menu.actif { background-color: #4f655f; border-left-color: #8fd6c6; }
+.sombre button.item-menu.actif label { color: #ffffff; }
+
+.sombre button.principal { background-color: #8fd6c6; color: #123029; }
+.sombre button.principal label { color: #123029; }
+.sombre button.principal:hover { background-color: #a6e2d4; }
+.sombre button.principal:disabled { background-color: #607570; }
+
+.sombre button.secondaire { background-color: #5a6e68; }
+.sombre button.secondaire:hover { background-color: #6b817a; }
+.sombre button.secondaire:disabled { background-color: #4a5a55; }
+
+.sombre button.discret {
+    background-color: #4c5e58;
+    border-color: #607570;
+}
+.sombre button.discret label { color: #eef7f4; }
+.sombre button.discret:hover { background-color: #566963; }
+
+.sombre button.etape label { color: #eef7f4; }
+.sombre button.etape:hover { background-color: #4c5e58; }
+.sombre button.etape.actif { background-color: #4f655f; border-left-color: #8fd6c6; }
+.sombre button.etape.actif label { color: #ffffff; }
+
+.sombre entry,
+.sombre spinbutton {
+    background-color: #3a4a46;
+    color: #eef7f4;
+    border: 1px solid #607570;
+}
+.sombre button.combo {
+    background-image: none;
+    background-color: #3a4a46;
+    color: #eef7f4;
+    border: 1px solid #607570;
+}
+
+.sombre treeview {
+    background-color: #455550;
+    color: #eef7f4;
+}
+.sombre treeview:selected { background-color: #23897a; color: #ffffff; }
+.sombre treeview header button {
+    background-image: none;
+    background-color: #3a4a46;
+    color: #a6e2d4;
+    border-color: #5c6f69;
+}
+.sombre notebook > header { background-color: #455550; }
+.sombre notebook tab:checked { border-bottom-color: #8fd6c6; }
+.sombre progressbar trough { background-color: #3a4a46; }
+.sombre progressbar progress { background-color: #8fd6c6; }
+
+.sombre .hero-titre { color: #a6e2d4; }
+.sombre .hero-sous  { color: #c9dbd6; }
+.sombre button.carte-accueil {
+    background-color: #455550;
+    border-color: #5c6f69;
+    border-bottom-color: #8fd6c6;
+    box-shadow: none;
+}
+.sombre button.carte-accueil:hover { background-color: #4c5e58; border-color: #8fd6c6; border-bottom-color: #8fd6c6; }
+.sombre .carte-nom  { color: #a6e2d4; }
+.sombre .carte-desc { color: #c9dbd6; }
+.sombre .badge      { background-color: #8fd6c6; color: #123029; }

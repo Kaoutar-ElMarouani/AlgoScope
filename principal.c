@@ -17,5 +17,6 @@ int main(int argc, char *argv[])
     gtk_widget_show_all(fenetre);
 
     gtk_main();
+    interface_liberer();   /* libere les noeuds de la liste */
     return 0;
 }

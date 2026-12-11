@@ -2,10 +2,10 @@
    ATTENTION : garder l'ordre T_SELECTION..T_RAPIDE comme dans tri.h,
    T_ORD_ALEA..T_ORD_DECROIS comme dans tableau.h, et T_LINEAIRE puis T_LOG. */
 
-X(T_TITRE_APP, "SortScope", "SortScope", "SortScope")
-X(T_SOUS_TITRE, "Comparez les algorithmes de tri en temps réel",
-                "Compare sorting algorithms in real time",
-                "قارن بين خوارزميات الترتيب في الزمن الحقيقي")
+X(T_TITRE_APP, "AlgoScope", "AlgoScope", "AlgoScope")
+X(T_SOUS_TITRE, "Structures de données et algorithmes de tri",
+                "Data structures and sorting algorithms",
+                "بنى المعطيات وخوارزميات الترتيب")
 X(T_LANGUE, "Langue", "Language", "اللغة")
 
 X(T_P1, "1 · DONNÉES", "1 · DATA", "1 · البيانات")
@@ -130,3 +130,454 @@ X(T_AIDE,
   "التفسير\n"
   "عندما يتضاعف n تحتاج الخوارزميات O(n²) إلى زمن أكبر بنحو 4 مرات، وO(n log n) أكبر بقليل من مرتين. "
   "استعمل المقياس اللوغاريتمي عند وجود فروق كبيرة.")
+
+/* ===== Onglets principaux et module Listes chainees (TP2) ===== */
+X(T_ONGLET_TRI, "Tri", "Sort", "الترتيب")
+X(T_ONGLET_LISTES, "Listes", "Lists", "القوائم")
+
+X(T_L_TITRE, "LISTE CHAÎNÉE", "LINKED LIST", "القائمة المرتبطة")
+X(T_L_VISU, "VISUALISATION", "VISUALIZATION", "التمثيل المرئي")
+X(T_L_TYPE, "Type de liste", "List type", "نوع القائمة")
+X(T_L_SIMPLE, "Simplement chaînée", "Singly linked", "مرتبطة أحاديًا")
+X(T_L_DOUBLE, "Doublement chaînée", "Doubly linked", "مرتبطة ثنائيًا")
+X(T_L_CIRC, "Circulaire", "Circular", "دائرية")
+X(T_L_VALEURS, "Valeurs de départ (entiers)", "Starting values (integers)", "القيم الابتدائية (أعداد صحيحة)")
+X(T_L_CREER, "Créer", "Create", "إنشاء")
+X(T_L_NB, "Nombre", "Count", "العدد")
+X(T_L_ALEA, "Aléatoire", "Random", "عشوائي")
+X(T_L_VALEUR, "Valeur", "Value", "القيمة")
+X(T_L_POSITION, "Position (à partir de 0)", "Position (from 0)", "الموضع (يبدأ من 0)")
+X(T_L_INS_DEBUT, "Insérer au début", "Insert at start", "إدراج في البداية")
+X(T_L_INS_FIN, "Insérer à la fin", "Insert at end", "إدراج في النهاية")
+X(T_L_INS_POS, "Insérer à la position", "Insert at position", "إدراج في الموضع")
+X(T_L_CHERCHER, "Rechercher la valeur", "Search value", "بحث عن القيمة")
+X(T_L_SUP_VAL, "Supprimer la valeur", "Delete value", "حذف القيمة")
+X(T_L_SUP_POS, "Supprimer la position", "Delete position", "حذف الموضع")
+X(T_L_PARC_AV, "Parcours avant", "Forward traversal", "تصفح أمامي")
+X(T_L_PARC_AR, "Parcours arrière", "Backward traversal", "تصفح خلفي")
+X(T_L_VIDER, "Vider la liste", "Clear the list", "إفراغ القائمة")
+X(T_L_TETE, "tête", "head", "الرأس")
+X(T_L_QUEUE, "queue", "tail", "الذيل")
+X(T_L_VIDE, "La liste est vide.", "The list is empty.", "القائمة فارغة.")
+X(T_L_PLUS, "… %d éléments au total", "… %d elements in total", "… %d عنصرًا في المجموع")
+X(T_L_TAILLE, "Nombre d'éléments : %d", "Number of elements: %d", "عدد العناصر: %d")
+X(T_L_COUT, "Coût de la dernière opération : %d étape(s) (nœuds visités ou comparaisons)",
+            "Cost of the last operation: %d step(s) (nodes visited or comparisons)",
+            "كلفة آخر عملية: %d خطوة (عقد تمت زيارتها أو مقارنات)")
+X(T_L_PARCOURS, "Parcours :", "Traversal:", "التصفح:")
+X(T_L_MSG_CREE, "Liste créée : %d élément(s).", "List created: %d element(s).",
+                "تم إنشاء القائمة: %d عنصر.")
+X(T_L_MSG_INSERE, "Élément inséré à la position %d.", "Element inserted at position %d.",
+                  "تم إدراج العنصر في الموضع %d.")
+X(T_L_MSG_SUPPRIME, "Élément supprimé.", "Element deleted.", "تم حذف العنصر.")
+X(T_L_MSG_TROUVE, "Valeur trouvée à la position %d.", "Value found at position %d.",
+                  "تم العثور على القيمة في الموضع %d.")
+X(T_L_MSG_VIDEE, "Liste vidée.", "List cleared.", "تم إفراغ القائمة.")
+X(T_L_MSG_TYPE, "Type de liste changé : les valeurs sont conservées.",
+                "List type changed: values are kept.",
+                "تم تغيير النوع: القيم محفوظة.")
+X(T_L_ERR_ABSENTE, "Valeur absente de la liste.", "Value not in the list.",
+                   "القيمة غير موجودة في القائمة.")
+X(T_L_ERR_VALEUR, "Erreur : saisissez un nombre entier valide.", "Error: enter a valid integer.",
+                  "خطأ: أدخل عددًا صحيحًا صالحًا.")
+X(T_L_ERR_POS, "Erreur : position invalide.", "Error: invalid position.",
+               "خطأ: موضع غير صالح.")
+X(T_L_ERR_SAISIE, "Erreur : entiers séparés par des espaces (100 au maximum).",
+                  "Error: integers separated by spaces (100 max).",
+                  "خطأ: أعداد صحيحة تفصل بينها مسافات (100 كحد أقصى).")
+X(T_L_ERR_MEMOIRE, "Erreur : mémoire insuffisante.", "Error: out of memory.",
+                   "خطأ: الذاكرة غير كافية.")
+
+X(T_L_TRI, "Trier la liste", "Sort the list", "ترتيب القائمة")
+X(T_L_TRIER, "Trier", "Sort", "ترتيب")
+X(T_L_CROISSANT, "Croissant", "Ascending", "تصاعدي")
+X(T_L_DECROISSANT, "Décroissant", "Descending", "تنازلي")
+X(T_L_MSG_TRIEE, "Liste triée : %d comparaison(s).", "List sorted: %d comparison(s).",
+                 "تم ترتيب القائمة: %d مقارنة.")
+
+
+/* ===== Interface a etapes : accueil, menu d'etapes, mode sombre ===== */
+/* ATTENTION : garder T_C_TABLEAU, T_C_LISTE, T_C_ARBRE, T_C_GRAPHE dans cet ordre (idem T_C_D_...),
+   T_S_DONNEES..T_S_AIDE avec T_H_T0..T_H_T4, et T_S_L_CREER..T_S_L_TRIER avec T_H_L0..T_H_L5,
+   T_S_A_CONSTRUIRE..T_S_A_TRIER avec T_H_A0..T_H_A5, T_A_PREFIXE..T_A_LARGEUR,
+   T_A_TRI_CROISS puis T_A_TRI_DECROIS (comme T_L_CROISSANT puis T_L_DECROISSANT),
+   T_A_TYPE_ABR..T_A_TYPE_BP et T_A_NOTE_ABR..T_A_NOTE_BP dans cet ordre (meme ordre que TypeArbre). */
+X(T_H_ACCUEIL, "Accueil", "Home", "الرئيسية")
+X(T_H_TITRE, "Les structures de données en action", "Data structures in action",
+             "بنى المعطيات أثناء العمل")
+X(T_H_SOUS, "Choisissez une structure : créez-la, manipulez-la et regardez-la évoluer étape par étape.",
+            "Pick a structure: create it, work on it and watch it change step by step.",
+            "اختر بنية: أنشئها وعالجها وتابع تغيّرها خطوة بخطوة.")
+
+X(T_C_TABLEAU, "Tableau", "Array", "جدول")
+X(T_C_LISTE, "Liste chaînée", "Linked list", "قائمة مرتبطة")
+X(T_C_ARBRE, "Arbre", "Tree", "شجرة")
+X(T_C_GRAPHE, "Graphe", "Graph", "مبيان")
+X(T_C_D_TABLEAU, "Générer, trier et comparer les algorithmes", "Generate, sort and compare algorithms",
+                 "توليد الجداول وترتيبها ومقارنة الخوارزميات")
+X(T_C_D_LISTE, "Insérer, supprimer, rechercher, parcourir, trier", "Insert, delete, search, traverse, sort",
+               "إدراج وحذف وبحث وتصفح وترتيب")
+X(T_C_D_ARBRE, "ABR, AVL, rouge-noir, binaire, n-aire, B+", "BST, AVL, red-black, binary, n-ary, B+", "ABR وAVL والأحمر والأسود والثنائية وn-ارية وB+")
+X(T_C_D_GRAPHE, "Construire, dessiner et chercher le chemin minimum (Dijkstra, Bellman-Ford)", "Build, draw and find the shortest path (Dijkstra, Bellman-Ford)",
+                "بناء المبيان ورسمه وإيجاد أقصر مسار (ديكسترا، بيلمان-فورد)")
+X(T_BIENTOT, "Bientôt", "Coming soon", "قريبًا")
+
+X(T_CONS_TITRE, "module en construction", "module under construction", "وحدة قيد الإنجاز")
+X(T_CONS_TEXTE, "Ce module n'est pas encore disponible. Il sera ajouté dans une prochaine version.",
+                "This module is not available yet. It will be added in a future version.",
+                "هذه الوحدة غير متاحة بعد. ستُضاف في إصدار قادم.")
+X(T_CONS_RETOUR, "Retour à l'accueil", "Back to home", "العودة إلى الرئيسية")
+
+X(T_SOMBRE, "Mode sombre", "Dark mode", "الوضع الداكن")
+X(T_CLAIR, "Mode clair", "Light mode", "الوضع الفاتح")
+X(T_ETAPES, "ÉTAPES", "STEPS", "الخطوات")
+
+/* ----- page Tableau ----- */
+X(T_S_DONNEES, "Données", "Data", "البيانات")
+X(T_S_TRI, "Trier", "Sort", "الترتيب")
+X(T_S_COMPARER, "Comparer", "Compare", "المقارنة")
+X(T_S_COURBES, "Courbes", "Curves", "المنحنيات")
+X(T_S_AIDE, "Aide", "Help", "مساعدة")
+X(T_S_REINIT, "Réinitialiser", "Reset", "إعادة التعيين")
+X(T_H_T0, "Choisissez le type, la taille et l'ordre puis générez, ou saisissez vos valeurs.",
+          "Choose the type, size and order then generate, or type your own values.",
+          "اختر النوع والحجم والترتيب ثم ولّد الجدول، أو أدخل قيمك.")
+X(T_H_T1, "Cochez une ou plusieurs méthodes (ou toutes) puis triez : le résultat s'affiche à côté de l'original.",
+          "Tick one or several methods (or all) then sort: the result appears next to the original.",
+          "ضع علامة على طريقة أو عدة طرق (أو كلها) ثم رتّب: تظهر النتيجة بجانب الأصلي.")
+X(T_H_T2, "Cochez les algorithmes à comparer et lancez : le tableau de comparaison se remplit en direct. Vous pouvez l'exporter en CSV.",
+          "Tick the algorithms to compare and run: the comparison table fills in live. You can export it as CSV.",
+          "حدد الخوارزميات المراد مقارنتها وابدأ: يمتلئ جدول المقارنة مباشرة. يمكنك تصديره بصيغة CSV.")
+X(T_H_T3, "Les deux tableaux et les courbes sont affichés ensemble. Vous pouvez exporter le CSV ou enregistrer l'image.",
+          "Both arrays and the curves are shown together. You can export the CSV or save the image.",
+          "يظهر الجدولان والمنحنيات معًا. يمكنك تصدير CSV أو حفظ الصورة.")
+X(T_H_T4, "Explication des algorithmes et de la méthode de mesure.",
+          "Explanation of the algorithms and of the measurement method.",
+          "شرح الخوارزميات وطريقة القياس.")
+X(T_ALGO_CHOIX, "Algorithme de tri", "Sorting algorithm", "خوارزمية الترتيب")
+X(T_BTN_TRIER_TAB, "Trier le tableau", "Sort the array", "رتّب الجدول")
+X(T_MSG_TRIE, "Tableau trié avec %d méthode(s). La plus rapide : %s (%.6f s).",
+              "Array sorted with %d method(s). Fastest: %s (%.6f s).",
+              "تم ترتيب الجدول بـ %d طريقة. الأسرع: %s (%.6f ثانية).")
+X(T_INFO_TRIE, "Trié · la plus rapide : %s (%.6f s)", "Sorted · fastest: %s (%.6f s)",
+               "مرتب · الأسرع: %s (%.6f ثانية)")
+X(T_TOUT, "Toutes les méthodes", "All methods", "كل الطرق")
+X(T_MSG_AUCUN, "Aucun tableau : commencez par l'étape 1 (Données).",
+               "No array yet: start with step 1 (Data).",
+               "لا يوجد جدول بعد: ابدأ بالخطوة 1 (البيانات).")
+X(T_COL_INITIAL, "Initial", "Initial", "الأصلي")
+X(T_COL_TRIE, "Trié", "Sorted", "المرتب")
+X(T_V_TABLEAU, "APERÇU DU TABLEAU", "ARRAY PREVIEW", "معاينة الجدول")
+X(T_V_RESULTATS, "RÉSULTATS", "RESULTS", "النتائج")
+
+/* ----- page Listes ----- */
+X(T_S_L_CREER, "Créer", "Create", "إنشاء")
+X(T_S_L_INSERER, "Insérer", "Insert", "إدراج")
+X(T_S_L_SUPPRIMER, "Supprimer", "Delete", "حذف")
+X(T_S_L_RECHERCHER, "Rechercher", "Search", "بحث")
+X(T_S_L_PARCOURIR, "Parcourir", "Traverse", "تصفح")
+X(T_S_L_TRIER, "Trier", "Sort", "ترتيب")
+X(T_H_L0, "Saisissez des entiers séparés par des espaces, ou générez une liste aléatoire.",
+          "Type integers separated by spaces, or generate a random list.",
+          "أدخل أعدادًا صحيحة تفصل بينها مسافات، أو ولّد قائمة عشوائية.")
+X(T_H_L1, "Saisissez la valeur puis choisissez où l'insérer : la liste se met à jour juste en dessous.",
+          "Type the value then choose where to insert it: the list updates right below.",
+          "أدخل القيمة ثم اختر مكان إدراجها: تتحدث القائمة أسفله مباشرة.")
+X(T_H_L2, "Supprimez par valeur ou par position et regardez la liste changer.",
+          "Delete by value or by position and watch the list change.",
+          "احذف بالقيمة أو بالموضع وتابع تغيّر القائمة.")
+X(T_H_L3, "La case trouvée est mise en orange dans la liste.",
+          "The node that is found turns orange in the list.",
+          "تظهر العقدة التي تم العثور عليها باللون البرتقالي.")
+X(T_H_L4, "Le parcours s'affiche sous la liste (le sens arrière demande une liste doublement chaînée).",
+          "The traversal is shown under the list (backward needs a doubly linked list).",
+          "يظهر التصفح أسفل القائمة (التصفح الخلفي يتطلب قائمة مرتبطة ثنائيًا).")
+X(T_H_L5, "Choisissez la méthode et l'ordre : la liste triée s'affiche juste en dessous.",
+          "Choose the method and the order: the sorted list is shown right below.",
+          "اختر الطريقة والترتيب: تظهر القائمة المرتبة أسفله مباشرة.")
+X(T_L_ORDRE, "Ordre du tri", "Sort order", "اتجاه الترتيب")
+X(T_L_MSG_INIT, "Liste vide : créez-la (étape 1) ou insérez un premier élément (étape 2).",
+                "Empty list: create it (step 1) or insert a first element (step 2).",
+                "القائمة فارغة: أنشئها (الخطوة 1) أو أدرج عنصرًا أول (الخطوة 2).")
+
+/* ----- page Arbres (ABR) ----- */
+X(T_S_A_CONSTRUIRE, "Construire", "Build", "بناء")
+X(T_S_A_INSERER, "Insérer", "Insert", "إدراج")
+X(T_S_A_SUPPRIMER, "Supprimer", "Delete", "حذف")
+X(T_S_A_RECHERCHER, "Rechercher", "Search", "بحث")
+X(T_S_A_PARCOURS, "Parcours", "Traversals", "التصفح")
+X(T_S_A_TRIER, "Trier", "Sort", "ترتيب")
+X(T_S_A_MODIFIER, "Modifier", "Modify", "تعديل")
+X(T_S_A_TRANSFORMER, "Transformer", "Transform", "تحويل")
+X(T_H_A0, "Saisissez des clés du type choisi (entier, réel, caractère ou chaîne) séparées par des espaces, ou générez un arbre aléatoire.",
+          "Type keys of the chosen type (integer, real, character or string) separated by spaces, or generate a random tree.",
+          "أدخل مفاتيح من النوع المختار (صحيح أو حقيقي أو حرف أو سلسلة) تفصل بينها مسافات، أو ولّد شجرة عشوائية.")
+X(T_H_A1, "Saisissez une clé : elle est insérée à sa place (à gauche si plus petite, à droite si plus grande).",
+          "Type a key: it is inserted at its place (left if smaller, right if larger).",
+          "أدخل مفتاحًا: يُدرج في مكانه (يسارًا إن كان أصغر ويمينًا إن كان أكبر).")
+X(T_H_A2, "Supprimez une clé : le message indique le cas traité (feuille, un enfant ou deux enfants).",
+          "Delete a key: the message tells which case was handled (leaf, one child or two children).",
+          "احذف مفتاحًا: توضح الرسالة الحالة المعالجة (ورقة أو ابن واحد أو ابنان).")
+X(T_H_A3, "Le chemin suivi depuis la racine est surligné : en vert si la clé est trouvée, en orange si elle est absente.",
+          "The path followed from the root is highlighted: green if the key is found, orange if it is absent.",
+          "يُبرز المسار المتبع من الجذر: بالأخضر إذا وُجد المفتاح وبالبرتقالي إذا كان غير موجود.")
+X(T_H_A4, "Choisissez un parcours : l'ordre de visite est numéroté sur l'arbre et les clés s'affichent dessous.",
+          "Choose a traversal: the visiting order is numbered on the tree and the keys are shown below.",
+          "اختر تصفحًا: يُرقَّم ترتيب الزيارة على الشجرة وتظهر المفاتيح أسفلها.")
+X(T_H_A5, "Choisissez l'ordre : l'arbre est lu en infixe (croissant) ou en infixe inversé (décroissant), et les clés triées s'affichent dessous.",
+          "Choose the order: the tree is read in inorder (ascending) or reverse inorder (descending), and the sorted keys are shown below.",
+          "اختر الاتجاه: تُقرأ الشجرة بالتصفح الداخلي (تصاعدي) أو الداخلي المعكوس (تنازلي) وتظهر المفاتيح المرتبة أسفلها.")
+X(T_H_A6, "Remplacez une clé par une nouvelle valeur : arbre ordonné = suppression puis insertion ; arbre sans ordre = la clé est changée sur place.",
+          "Replace a key with a new value: ordered tree = delete then insert; unordered tree = the key is changed in place.",
+          "استبدل مفتاحًا بقيمة جديدة: الشجرة المرتبة = حذف ثم إدراج؛ الشجرة غير المرتبة = يُغيَّر المفتاح في مكانه.")
+X(T_H_A7, "Transformez l'arbre n-aire en arbre binaire : le premier enfant devient le fils gauche, le frère suivant le fils droit.",
+          "Transform the n-ary tree into a binary tree: the first child becomes the left child, the next sibling the right child.",
+          "حوّل الشجرة n-ارية إلى شجرة ثنائية: يصبح الابن الأول ابنًا أيسر والأخ التالي ابنًا أيمن.")
+
+X(T_A_TYPE, "Type d'arbre", "Tree type", "نوع الشجرة")
+X(T_A_TYPE_ABR, "Arbre binaire de recherche", "Binary search tree", "شجرة بحث ثنائية")
+X(T_A_TYPE_AVL, "Arbre AVL", "AVL tree", "شجرة AVL")
+X(T_A_TYPE_RN, "Arbre rouge et noir", "Red-black tree", "شجرة الأحمر والأسود")
+X(T_A_TYPE_BIN, "Arbre binaire", "Binary tree", "شجرة ثنائية")
+X(T_A_TYPE_NAIRE, "Arbre n-aire", "N-ary tree", "شجرة n-ارية")
+X(T_A_TYPE_BP, "Arbre B+", "B+ tree", "شجرة B+")
+X(T_A_NOTE_ABR, "ABR simple : aucun rééquilibrage. Des clés déjà triées donnent un arbre dégénéré (une simple liste).",
+                "Plain BST: no rebalancing. Keys that are already sorted give a degenerate tree (just a list).",
+                "شجرة بحث ثنائية بسيطة: بلا إعادة توازن. المفاتيح المرتبة مسبقًا تعطي شجرة منحطة (قائمة فقط).")
+X(T_A_NOTE_AVL, "AVL : le petit chiffre à côté de chaque nœud est son facteur d'équilibre (hauteur gauche − hauteur droite), toujours −1, 0 ou +1. Une rotation rétablit l'équilibre.",
+                "AVL: the small number next to each node is its balance factor (left height − right height), always −1, 0 or +1. A rotation restores the balance.",
+                "شجرة AVL: الرقم الصغير بجانب كل عقدة هو معامل توازنها (ارتفاع اليسار − ارتفاع اليمين)، وهو دائمًا −1 أو 0 أو +1. يعيد الدوران التوازن.")
+X(T_A_NOTE_RN, "Rouge-noir : la racine est noire, un nœud rouge n'a pas d'enfant rouge, et tous les chemins d'un nœud vers ses feuilles contiennent autant de nœuds noirs.",
+               "Red-black: the root is black, a red node has no red child, and every path from a node down to its leaves holds the same number of black nodes.",
+               "الأحمر والأسود: الجذر أسود، والعقدة الحمراء لا يكون لها ابن أحمر، وكل المسارات من عقدة إلى أوراقها تحتوي العدد نفسه من العقد السوداء.")
+X(T_A_NOTE_BIN, "Arbre binaire : chaque nœud a au plus 2 enfants, mais les clés ne sont pas ordonnées. Une nouvelle clé prend la première place libre (de haut en bas, de gauche à droite). La recherche examine les nœuds un par un.",
+                "Binary tree: each node has at most 2 children, but keys are not ordered. A new key takes the first free place (top to bottom, left to right). Search examines the nodes one by one.",
+                "شجرة ثنائية: لكل عقدة ابنان على الأكثر لكن المفاتيح غير مرتبة. يأخذ المفتاح الجديد أول مكان شاغر (من الأعلى إلى الأسفل ومن اليسار إلى اليمين). يفحص البحث العقد واحدة تلو الأخرى.")
+X(T_A_NOTE_NAIRE, "Arbre n-aire : chaque nœud a au plus N enfants (N se choisit dans le menu de gauche, de 2 à 9), sans ordre. À l'insertion, indiquez le parent (refusé s'il a déjà N enfants) ; s'il est vide, la clé est placée sous le premier nœud (en largeur) qui a moins de N enfants. À la suppression, un nœud qui a des enfants est remplacé par le dernier nœud en largeur : aucun nœud ne dépasse N enfants.",
+                  "N-ary tree: each node has at most N children (N is chosen in the left menu, from 2 to 9), with no order. When inserting, give the parent (refused if it already has N children); if empty, the key goes under the first node (breadth-first) that has fewer than N children. When deleting, a node that has children is replaced by the last node in breadth-first order: no node ever exceeds N children.",
+                  "شجرة n-ارية: لكل عقدة N من الأبناء على الأكثر (يُختار N من القائمة اليسرى، من 2 إلى 9) دون ترتيب. عند الإدراج حدّد الأب (يُرفض إن كان لديه N من الأبناء)؛ وإن تُرك فارغًا وُضع المفتاح تحت أول عقدة (بالعرض) لها أقل من N من الأبناء. عند الحذف تُستبدل العقدة التي لها أبناء بآخر عقدة بالعرض: فلا تتجاوز أي عقدة N من الأبناء.")
+X(T_A_NOTE_BP, "Arbre B+ (ordre 4) : 3 clés au plus par nœud ; toutes les clés sont dans les feuilles (en bas), chaînées par des flèches ; les nœuds du haut ne contiennent que des clés guides. Une feuille pleine éclate, une feuille trop vide se fusionne ou emprunte à sa voisine.",
+               "B+ tree (order 4): at most 3 keys per node; all keys are in the leaves (bottom), linked by arrows; upper nodes only hold guide keys. A full leaf splits, an underfull leaf merges with or borrows from its neighbour.",
+               "شجرة B+ (الرتبة 4): 3 مفاتيح على الأكثر في كل عقدة؛ كل المفاتيح في الأوراق (في الأسفل) المرتبطة بأسهم؛ والعقد العليا تحمل مفاتيح دليلية فقط. تنقسم الورقة الممتلئة، وتندمج الورقة شبه الفارغة مع جارتها أو تقترض منها.")
+X(T_A_MSG_TYPE, "Type : %s. L'arbre a été vidé : reconstruisez-le (étape 1).",
+                "Type: %s. The tree was emptied: rebuild it (step 1).",
+                "النوع: %s. تم إفراغ الشجرة: أعد بناءها (الخطوة 1).")
+X(T_A_ROT, " · %d rotation(s)", " · %d rotation(s)", " · %d دوران")
+X(T_A_COUT_ROT, "Coût de la dernière opération : %d nœud(s) examiné(s), %d rotation(s)",
+                "Cost of the last operation: %d node(s) examined, %d rotation(s)",
+                "تكلفة آخر عملية: %d عقدة تم فحصها، %d دوران")
+X(T_A_ROT_B, " · %d éclatement(s)/fusion(s)/emprunt(s)", " · %d split(s)/merge(s)/borrow(s)", " · %d انقسام/اندماج/اقتراض")
+X(T_A_COUT_B, "Coût de la dernière opération : %d nœud(s) examiné(s), %d éclatement(s)/fusion(s)/emprunt(s)",
+              "Cost of the last operation: %d node(s) examined, %d split(s)/merge(s)/borrow(s)",
+              "تكلفة آخر عملية: %d عقدة تم فحصها، %d انقسام/اندماج/اقتراض")
+X(T_A_STATS_B, "Clés : %d  ·  Hauteur (niveaux) : %d  ·  Feuilles : %d",
+               "Keys: %d  ·  Height (levels): %d  ·  Leaves: %d",
+               "المفاتيح: %d  ·  الارتفاع (المستويات): %d  ·  الأوراق: %d")
+X(T_A_PARENT, "Parent (vide = automatique)", "Parent (empty = automatic)", "الأب (فارغ = تلقائي)")
+X(T_A_ERR_PARENT, "Le parent %s n'existe pas dans l'arbre.", "Parent %s is not in the tree.",
+                  "الأب %s غير موجود في الشجرة.")
+X(T_A_MSG_SUP4, "Clé %s supprimée de sa feuille (B+ : redistribution ou fusion si la feuille devient trop vide).",
+                "Key %s deleted from its leaf (B+: redistribution or merge if the leaf becomes too empty).",
+                "تم حذف المفتاح %s من ورقته (B+: إعادة توزيع أو دمج إذا أصبحت الورقة شبه فارغة).")
+X(T_A_MSG_SUP5, "Clé %s supprimée (cas 5 : ses enfants prennent sa place chez son parent).",
+                "Key %s deleted (case 5: its children take its place under its parent).",
+                "تم حذف المفتاح %s (الحالة 5: يحل أبناؤه محله عند أبيه).")
+X(T_A_MSG_SUP6, "Clé %s supprimée (cas 6 : remplacée par le dernier nœud en largeur, %s).",
+                "Key %s deleted (case 6: replaced by the last node in breadth-first order, %s).",
+                "تم حذف المفتاح %s (الحالة 6: يحل محله آخر عقدة بالعرض، %s).")
+X(T_A_CLES, "Clés de départ", "Starting keys", "المفاتيح الابتدائية")
+X(T_A_CONSTRUIRE, "Construire", "Build", "بناء")
+X(T_A_CLE, "Clé", "Key", "المفتاح")
+X(T_A_INSERER, "Insérer la clé", "Insert key", "إدراج المفتاح")
+X(T_A_SUPPRIMER, "Supprimer la clé", "Delete key", "حذف المفتاح")
+X(T_A_CHERCHER, "Rechercher la clé", "Search key", "بحث عن المفتاح")
+X(T_A_PREFIXE, "Parcours préfixe", "Preorder traversal", "تصفح قبلي")
+X(T_A_INFIXE, "Parcours infixe", "Inorder traversal", "تصفح داخلي")
+X(T_A_POSTFIXE, "Parcours postfixe", "Postorder traversal", "تصفح بعدي")
+X(T_A_LARGEUR, "Parcours en largeur", "Breadth-first traversal", "تصفح بالعرض")
+X(T_A_TRI_CROISS, "Tri croissant (parcours infixe)", "Ascending sort (inorder traversal)", "ترتيب تصاعدي (تصفح داخلي)")
+X(T_A_TRI_DECROIS, "Tri décroissant (parcours infixe inversé)", "Descending sort (reverse inorder traversal)", "ترتيب تنازلي (تصفح داخلي معكوس)")
+X(T_A_MSG_TRIE, "Clés triées : %s, %d nœud(s) visité(s).", "Keys sorted: %s, %d node(s) visited.", "تم ترتيب المفاتيح: %s، تمت زيارة %d عقدة.")
+X(T_A_VIDER, "Réinitialiser l'arbre", "Reset the tree", "إعادة تعيين الشجرة")
+X(T_A_VIDE, "L'arbre est vide.", "The tree is empty.", "الشجرة فارغة.")
+X(T_A_STATS, "Nœuds : %d  ·  Hauteur (niveaux) : %d  ·  Feuilles : %d",
+             "Nodes: %d  ·  Height (levels): %d  ·  Leaves: %d",
+             "العقد: %d  ·  الارتفاع (المستويات): %d  ·  الأوراق: %d")
+X(T_A_COUT, "Coût de la dernière opération : %d nœud(s) examiné(s)",
+            "Cost of the last operation: %d node(s) examined",
+            "تكلفة آخر عملية: %d عقدة تم فحصها")
+X(T_A_MSG_INIT, "Arbre vide : construisez-le (étape 1) ou insérez une première clé (étape 2).",
+                "Empty tree: build it (step 1) or insert a first key (step 2).",
+                "الشجرة فارغة: ابنِها (الخطوة 1) أو أدرج مفتاحًا أول (الخطوة 2).")
+X(T_A_MSG_CONSTRUIT, "Arbre construit : %d nœud(s).", "Tree built: %d node(s).",
+                     "تم بناء الشجرة: %d عقدة.")
+X(T_A_MSG_CONSTRUIT_DBL, "Arbre construit : %d nœud(s), %d doublon(s) ignoré(s).",
+                         "Tree built: %d node(s), %d duplicate(s) ignored.",
+                         "تم بناء الشجرة: %d عقدة، وتم تجاهل %d مكرر.")
+X(T_A_MSG_INSERE, "Clé %s insérée au niveau %d.", "Key %s inserted at level %d.",
+                  "تم إدراج المفتاح %s في المستوى %d.")
+X(T_A_MSG_TROUVE, "Clé %s trouvée après %d nœud(s) examiné(s) : chemin surligné.",
+                  "Key %s found after %d node(s) examined: path highlighted.",
+                  "تم العثور على المفتاح %s بعد فحص %d عقدة: المسار مُبرز.")
+X(T_A_MSG_SUP1, "Clé %s supprimée (cas 1 : feuille).", "Key %s deleted (case 1: leaf).",
+                "تم حذف المفتاح %s (الحالة 1: ورقة).")
+X(T_A_MSG_SUP2, "Clé %s supprimée (cas 2 : un seul enfant, il prend sa place).",
+                "Key %s deleted (case 2: one child, which takes its place).",
+                "تم حذف المفتاح %s (الحالة 2: ابن واحد يحل محله).")
+X(T_A_MSG_SUP3, "Clé %s supprimée (cas 3 : deux enfants, remplacée par son successeur infixe %s).",
+                "Key %s deleted (case 3: two children, replaced by its inorder successor %s).",
+                "تم حذف المفتاح %s (الحالة 3: ابنان، يحل محله خلفه في الترتيب الداخلي %s).")
+X(T_A_MSG_VIDE, "Arbre réinitialisé.", "Tree reset.", "تمت إعادة تعيين الشجرة.")
+X(T_A_MSG_PARC, "%s : %d nœud(s) visité(s).", "%s: %d node(s) visited.", "%s: تمت زيارة %d عقدة.")
+X(T_A_ERR_CLE, "Erreur : saisissez une clé valide pour le type de données choisi.",
+               "Error: enter a key that is valid for the selected data type.",
+               "خطأ: أدخل مفتاحًا صالحًا لنوع البيانات المختار.")
+X(T_A_ERR_DOUBLON, "La clé %s existe déjà : un ABR ne contient pas de doublons.",
+                   "Key %s already exists: a BST holds no duplicates.",
+                   "المفتاح %s موجود مسبقًا: شجرة البحث الثنائية لا تقبل التكرار.")
+X(T_A_ERR_PLEIN, "Arbre plein : %d nœuds au maximum.", "Tree is full: %d nodes at most.",
+                 "الشجرة ممتلئة: %d عقدة كحد أقصى.")
+X(T_A_ERR_ABSENTE, "La clé %s est absente de l'arbre (chemin en orange).",
+                   "Key %s is not in the tree (path in orange).",
+                   "المفتاح %s غير موجود في الشجرة (المسار بالبرتقالي).")
+X(T_A_ERR_PARENT_PLEIN, "Le parent %s a déjà N = %d enfants : choisissez un autre parent.",
+                        "Parent %s already has N = %d children: choose another parent.",
+                        "الأب %s لديه بالفعل N = %d من الأبناء: اختر أبًا آخر.")
+X(T_A_DONNEE, "Type de données", "Data type", "نوع البيانات")
+X(T_A_DONNEE_ENT, "Entier", "Integer", "عدد صحيح")
+X(T_A_DONNEE_REEL, "Réel", "Real", "عدد حقيقي")
+X(T_A_DONNEE_CAR, "Caractère", "Character", "حرف")
+X(T_A_DONNEE_CHAINE, "Chaîne de caractères", "String", "سلسلة نصية")
+X(T_A_MSG_DONNEE, "Type de données : %s. L'arbre a été vidé : reconstruisez-le (étape 1).",
+                  "Data type: %s. The tree was emptied: rebuild it (step 1).",
+                  "نوع البيانات: %s. تم إفراغ الشجرة: أعد بناءها (الخطوة 1).")
+X(T_A_DEGRE, "Enfants max par nœud (N)", "Max children per node (N)", "أقصى عدد أبناء لكل عقدة (N)")
+X(T_A_MSG_DEGRE, "Arbre n-aire : N = %d. L'arbre a été vidé : reconstruisez-le (étape 1).",
+                 "N-ary tree: N = %d. The tree was emptied: rebuild it (step 1).",
+                 "شجرة n-ارية: N = %d. تم إفراغ الشجرة: أعد بناءها (الخطوة 1).")
+
+X(T_TAB_GENERE, "Tableau généré", "Generated array", "الجدول المولَّد")
+X(T_TAB_TRIE, "Tableau trié", "Sorted array", "الجدول المرتب")
+X(T_PAS_TRIE, "Le tableau trié apparaîtra ici après l'étape Trier.",
+              "The sorted array will appear here after the Sort step.",
+              "سيظهر الجدول المرتب هنا بعد خطوة الترتيب.")
+
+X(T_V_COMPARAISON, "TABLEAU DE COMPARAISON", "COMPARISON TABLE", "جدول المقارنة")
+X(T_V_COURBES, "COURBES", "CURVES", "المنحنيات")
+X(T_V_AIDE, "AIDE", "HELP", "مساعدة")
+X(T_COL_TYPE, "Type", "Type", "النوع")
+X(T_COL_ORDRE, "Ordre", "Order", "الترتيب")
+X(T_COL_N, "n", "n", "n")
+X(T_COL_REPS, "Répétitions", "Repetitions", "التكرارات")
+X(T_OUI, "Oui", "Yes", "نعم")
+X(T_NON, "Non", "No", "لا")
+
+X(T_A_ANCIENNE, "Clé à modifier", "Key to modify", "المفتاح المراد تعديله")
+X(T_A_NOUVELLE, "Nouvelle valeur", "New value", "القيمة الجديدة")
+X(T_A_MODIFIER, "Modifier la clé", "Modify key", "تعديل المفتاح")
+X(T_A_MSG_MODIF, "Clé %s remplacée par %s.", "Key %s replaced by %s.", "تم استبدال المفتاح %s بالمفتاح %s.")
+X(T_A_TRANSFORMER, "Transformer en arbre binaire", "Transform into a binary tree", "تحويل إلى شجرة ثنائية")
+X(T_A_MSG_TRANSF, "Arbre n-aire transformé en arbre binaire : premier enfant à gauche, frère suivant à droite.",
+                  "N-ary tree transformed into a binary tree: first child on the left, next sibling on the right.",
+                  "تم تحويل الشجرة n-ارية إلى شجرة ثنائية: الابن الأول يسارًا والأخ التالي يمينًا.")
+X(T_A_NOTE_TRANSF, "Disponible seulement pour un arbre n-aire non vide.", "Only available for a non-empty n-ary tree.",
+                   "متاح فقط لشجرة n-ارية غير فارغة.")
+X(T_A_ORIGINAL, "Arbre n-aire original", "Original n-ary tree", "الشجرة الأصلية (n-ارية)")
+X(T_A_RESULTAT_BIN, "Arbre binaire obtenu", "Resulting binary tree", "الشجرة الثنائية الناتجة")
+
+/* ===== Module Graphe (TP4) =====
+   ATTENTION : garder T_G_NONORIENTE puis T_G_ORIENTE, T_G_DIJKSTRA puis T_G_BELLMAN,
+   T_S_G_CONSTRUIRE..T_S_G_CHEMIN avec T_H_G0..T_H_G3 dans cet ordre. */
+X(T_G_ORIENTATION, "Orientation", "Orientation", "الاتجاه")
+X(T_G_NONORIENTE, "Non orienté", "Undirected", "غير موجّه")
+X(T_G_ORIENTE, "Orienté", "Directed", "موجّه")
+X(T_G_VIDER, "Réinitialiser le graphe", "Reset the graph", "إعادة تعيين المبيان")
+X(T_G_VIDE, "Le graphe est vide.", "The graph is empty.", "المبيان فارغ.")
+X(T_G_VISU, "GRAPHE", "GRAPH", "المبيان")
+
+X(T_S_G_CONSTRUIRE, "Construire", "Build", "بناء")
+X(T_S_G_SOMMETS, "Sommets", "Vertices", "الرؤوس")
+X(T_S_G_ARETES, "Arêtes", "Edges", "الأضلاع")
+X(T_S_G_CHEMIN, "Chemin minimum", "Shortest path", "أقصر مسار")
+X(T_H_G0, "Saisissez des sommets du type choisi (entier, réel, caractère ou chaîne) séparés par des espaces, ou générez un graphe aléatoire.",
+          "Enter vertices of the chosen type (integer, real, character or string) separated by spaces, or generate a random graph.",
+          "أدخل رؤوسًا من النوع المختار (عدد صحيح أو حقيقي أو حرف أو سلسلة) مفصولة بمسافات، أو ولّد مبيانًا عشوائيًا.")
+X(T_H_G1, "Ajoutez ou supprimez un sommet : les arêtes qui lui sont liées sont supprimées avec lui.",
+          "Add or delete a vertex: the edges attached to it are deleted with it.",
+          "أضف رأسًا أو احذفه: تُحذف الأضلاع المرتبطة به معه.")
+X(T_H_G2, "Ajoutez une arête avec son poids (un poids négatif est permis pour Bellman-Ford), ou supprimez une arête existante.",
+          "Add an edge with its weight (a negative weight is allowed for Bellman-Ford), or delete an existing edge.",
+          "أضف ضلعًا مع وزنه (الوزن السالب مسموح مع بيلمان-فورد)، أو احذف ضلعًا موجودًا.")
+X(T_H_G3, "Choisissez l'algorithme, l'origine et la destination : le chemin minimum est dessiné en vert et les distances s'affichent.",
+          "Choose the algorithm, the source and the destination: the shortest path is drawn in green and the distances are shown.",
+          "اختر الخوارزمية والمصدر والوجهة: يُرسم أقصر مسار بالأخضر وتظهر المسافات.")
+
+X(T_G_NOMS, "Sommets (séparés par des espaces)", "Vertices (separated by spaces)", "الرؤوس (مفصولة بمسافات)")
+X(T_G_CONSTRUIRE, "Construire le graphe", "Build the graph", "بناء المبيان")
+X(T_G_SOMMET, "Sommet", "Vertex", "الرأس")
+X(T_G_AJ_SOMMET, "Ajouter le sommet", "Add the vertex", "إضافة الرأس")
+X(T_G_SUP_SOMMET, "Supprimer le sommet", "Delete the vertex", "حذف الرأس")
+X(T_G_ORIGINE, "Origine", "Source", "المصدر")
+X(T_G_DESTINATION, "Destination", "Destination", "الوجهة")
+X(T_G_POIDS, "Poids", "Weight", "الوزن")
+X(T_G_AJ_ARETE, "Ajouter / modifier l'arête", "Add / modify the edge", "إضافة / تعديل الضلع")
+X(T_G_SUP_ARETE, "Supprimer l'arête", "Delete the edge", "حذف الضلع")
+X(T_G_ALGO, "Algorithme", "Algorithm", "الخوارزمية")
+X(T_G_DIJKSTRA, "Dijkstra", "Dijkstra", "ديكسترا")
+X(T_G_BELLMAN, "Bellman-Ford", "Bellman-Ford", "بيلمان-فورد")
+X(T_G_CALCULER, "Calculer le chemin minimum", "Compute the shortest path", "حساب أقصر مسار")
+X(T_G_COMPARER, "Comparer les deux algorithmes", "Compare both algorithms", "مقارنة الخوارزميتين")
+
+X(T_G_STATS, "Sommets : %d  ·  Arêtes : %d", "Vertices: %d  ·  Edges: %d", "الرؤوس: %d  ·  الأضلاع: %d")
+X(T_G_NOTE, "Rouge/orange : origine. Vert : chemin minimum. Sous chaque sommet : sa distance depuis l'origine (∞ = inatteignable).",
+            "Orange: source. Green: shortest path. Under each vertex: its distance from the source (∞ = unreachable).",
+            "البرتقالي: المصدر. الأخضر: أقصر مسار. تحت كل رأس: مسافته من المصدر (∞ = غير قابل للوصول).")
+X(T_G_DISTANCES, "Distances depuis %s :", "Distances from %s:", "المسافات انطلاقًا من %s:")
+X(T_G_IMPOSSIBLE, "impossible", "impossible", "غير ممكن")
+
+X(T_G_MSG_INIT, "Construisez un graphe (étape 1).", "Build a graph (step 1).", "ابنِ مبيانًا (الخطوة 1).")
+X(T_G_MSG_CONSTRUIT, "Graphe construit : %d sommets.", "Graph built: %d vertices.", "تم بناء المبيان: %d رأسًا.")
+X(T_G_MSG_CONSTRUIT_DBL, "Graphe construit : %d sommets (%d répétition(s) ignorée(s)).",
+                         "Graph built: %d vertices (%d repeated value(s) ignored).",
+                         "تم بناء المبيان: %d رأسًا (تم تجاهل %d تكرار).")
+X(T_G_MSG_TYPE, "Type des sommets : %s. Le graphe a été vidé : reconstruisez-le (étape 1).",
+                "Vertex type: %s. The graph was emptied: build it again (step 1).",
+                "نوع الرؤوس: %s. تم إفراغ المبيان: أعد بناءه (الخطوة 1).")
+X(T_G_MSG_ORIENT, "Graphe %s. Le graphe a été vidé : reconstruisez-le (étape 1).",
+                  "%s graph. The graph was emptied: build it again (step 1).",
+                  "مبيان %s. تم إفراغ المبيان: أعد بناءه (الخطوة 1).")
+X(T_G_MSG_VIDE, "Graphe réinitialisé.", "Graph reset.", "تمت إعادة تعيين المبيان.")
+X(T_G_MSG_AJ_SOMMET, "Sommet %s ajouté.", "Vertex %s added.", "تمت إضافة الرأس %s.")
+X(T_G_MSG_SUP_SOMMET, "Sommet %s supprimé avec ses arêtes.", "Vertex %s deleted with its edges.", "تم حذف الرأس %s مع أضلاعه.")
+X(T_G_MSG_AJ_ARETE, "Arête %s — %s ajoutée (poids %s).", "Edge %s — %s added (weight %s).", "تمت إضافة الضلع %s — %s (الوزن %s).")
+X(T_G_MSG_MAJ_ARETE, "Arête %s — %s : poids mis à jour (%s).", "Edge %s — %s: weight updated (%s).", "الضلع %s — %s: تم تحديث الوزن (%s).")
+X(T_G_MSG_SUP_ARETE, "Arête %s — %s supprimée.", "Edge %s — %s deleted.", "تم حذف الضلع %s — %s.")
+
+X(T_G_ERR_SAISIE, "Erreur : saisissez des sommets valides pour le type choisi, séparés par des espaces (20 au maximum).",
+                  "Error: enter valid vertices for the chosen type, separated by spaces (20 at most).",
+                  "خطأ: أدخل رؤوسًا صالحة للنوع المختار، مفصولة بمسافات (20 كحد أقصى).")
+X(T_G_ERR_SOMMET, "Erreur : sommet invalide pour le type de données choisi.", "Error: invalid vertex for the chosen data type.",
+                  "خطأ: رأس غير صالح لنوع البيانات المختار.")
+X(T_G_ERR_DOUBLON, "Le sommet existe déjà dans le graphe.", "The vertex already exists in the graph.", "الرأس موجود مسبقًا في المبيان.")
+X(T_G_ERR_PLEIN, "Graphe plein : 20 sommets au maximum.", "Graph is full: 20 vertices at most.", "المبيان ممتلئ: 20 رأسًا كحد أقصى.")
+X(T_G_ERR_ABSENT, "Sommet absent du graphe.", "Vertex not in the graph.", "الرأس غير موجود في المبيان.")
+X(T_G_ERR_BOUCLE, "Une boucle (origine = destination) n'est pas permise.", "A loop (source = destination) is not allowed.",
+                  "الحلقة (المصدر = الوجهة) غير مسموحة.")
+X(T_G_ERR_POIDS, "Erreur : le poids doit être un nombre.", "Error: the weight must be a number.", "خطأ: يجب أن يكون الوزن عددًا.")
+X(T_G_ERR_ARETE, "Cette arête n'existe pas.", "This edge does not exist.", "هذا الضلع غير موجود.")
+X(T_G_ERR_AUCUN, "Ajoutez d'abord des sommets (étape 1).", "Add vertices first (step 1).", "أضف رؤوسًا أولًا (الخطوة 1).")
+X(T_G_ERR_NEG, "Dijkstra ne fonctionne pas avec des poids négatifs : utilisez Bellman-Ford.",
+               "Dijkstra does not work with negative weights: use Bellman-Ford.",
+               "ديكسترا لا يعمل مع الأوزان السالبة: استخدم بيلمان-فورد.")
+X(T_G_ERR_CYCLE, "Bellman-Ford : cycle de poids négatif atteignable depuis %s, le chemin minimum n'existe pas.",
+                 "Bellman-Ford: a negative-weight cycle is reachable from %s, so no shortest path exists.",
+                 "بيلمان-فورد: توجد دورة بوزن سالب يمكن الوصول إليها من %s، لذلك لا يوجد أقصر مسار.")
+X(T_G_RES_CHEMIN, "%s : chemin %s → %s : %s  |  distance = %s  |  %ld opérations",
+                  "%s: path %s → %s: %s  |  distance = %s  |  %ld operations",
+                  "%s: المسار %s → %s: %s  |  المسافة = %s  |  %ld عملية")
+X(T_G_RES_AUCUN, "%s : aucun chemin de %s vers %s  |  %ld opérations",
+                 "%s: no path from %s to %s  |  %ld operations",
+                 "%s: لا يوجد مسار من %s إلى %s  |  %ld عملية")
+X(T_G_COMPARE, "Dijkstra : %s (%ld opérations)  |  Bellman-Ford : %s (%ld opérations)",
+               "Dijkstra: %s (%ld operations)  |  Bellman-Ford: %s (%ld operations)",
+               "ديكسترا: %s (%ld عملية)  |  بيلمان-فورد: %s (%ld عملية)")
